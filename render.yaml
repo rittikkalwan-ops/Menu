@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: restaurant-menu
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - {key: SECRET_KEY, generateValue: true}
+      - {key: ADMIN_USERNAME, value: owner}
+      - {key: ADMIN_PASSWORD, sync: false}   # you type this in the Render dashboard (min 10 chars)
+      - {key: DATABASE_URL, sync: false}     # Neon connection string
+      - {key: PUBLIC_URL, sync: false}       # e.g. https://restaurant-menu.onrender.com  (or your own domain)
+      - {key: SEED_SAMPLE, value: "1"}       # set to 0 to start with an empty menu
