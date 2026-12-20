@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ name }} · Menu</title><meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="{{ name }} · Menu">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body class="menu">
+<header class="hero"><div id="logo"></div><h1 id="rname">{{ name }}</h1><p id="tagline" class="tag"></p></header>
+<section id="offers" class="offers" hidden></section>
+<div class="tools"><input id="q" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+<label class="vegtoggle"><input id="veg" type="checkbox"><span>Veg only</span></label></div>
+<nav id="chips" class="chips" aria-label="Categories"></nav>
+<main id="list"><p class="muted center">Loading menu…</p></main>
+<footer class="foot"><span>Prices in INR (₹) · Please inform us of any allergies</span></footer>
+<script src="/static/menu.js"></script></body></html>
