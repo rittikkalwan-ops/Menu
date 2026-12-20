@@ -129,9 +129,10 @@ function brandTab() {
   file.onchange = () => { if (file.files[0]) prev.replaceChildren(Object.assign(el('img'), { src: URL.createObjectURL(file.files[0]) })); };
   const f = el('form', 'card stack', el('h2', '', 'Restaurant details'), field('Restaurant name', input('text', 'name', r.name, { required: true, maxLength: 60 })),
     field('Tagline', input('text', 'tagline', r.tagline, { maxLength: 120 })), field('Logo (square image works best)', file), prev,
-    r.logo ? el('label', 'switch', rm, el('span', '', 'Remove current logo')) : null, el('button', 'btn gold', 'Save'));
+    r.logo ? el('label', 'switch', rm, el('span', '', 'Remove current logo')) : null,
+    el('label', 'switch', input('checkbox', 'diet_filter', null, { checked: r.diet_filter }), el('span', '', 'Show All / Veg / Non-Veg buttons on the menu (turn off for a pure-veg restaurant)')), el('button', 'btn gold', 'Save'));
   f.onsubmit = e => {
-    e.preventDefault(); const fd = new FormData(f); fd.set('remove_logo', rm.checked ? '1' : '0'); if (!file.files[0]) fd.delete('logo');
+    e.preventDefault(); const fd = new FormData(f); fd.set('remove_logo', rm.checked ? '1' : '0'); fd.set('diet_filter', f.diet_filter.checked ? '1' : '0'); if (!file.files[0]) fd.delete('logo');
     act(() => api('/api/admin/settings', { method: 'PUT', form: fd }), 'Saved');
   };
   return el('main', 'wrap', f);
