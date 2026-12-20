@@ -187,7 +187,8 @@ def upload():
 def settings():
     s = {r["k"]: r["v"] for r in run("SELECT k,v FROM settings", many=True)}
     return {"name": s.get("name", "My Restaurant"), "tagline": s.get("tagline", ""),
-            "logo": int(s["logo_id"]) if s.get("logo_id") else None}
+            "logo": int(s["logo_id"]) if s.get("logo_id") else None,
+            "diet_filter": s.get("diet_filter", "1") == "1"}
 
 
 def set_setting(k, v):
@@ -379,6 +380,7 @@ def offer_del(oid): run("DELETE FROM offers WHERE id=?", (oid,)); return jsonify
 @admin_only
 def settings_put():
     d = body(); set_setting("name", txt(d, "name", 60, True)); set_setting("tagline", txt(d, "tagline", 120))
+    set_setting("diet_filter", "1" if flag(d.get("diet_filter", 1)) else "0")
     old = settings()["logo"]
     if upload(): drop_image(old); set_setting("logo_id", str(save_image(upload(), 500)))
     elif flag(d.get("remove_logo", 0)): drop_image(old); set_setting("logo_id", None)
