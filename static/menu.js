@@ -1,12 +1,13 @@
 const $ = s => document.querySelector(s);
 const el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; k.forEach(x => x != null && e.append(x)); return e; };
 const inr = n => '₹' + Number(n).toLocaleString('en-IN');
-let data, vegOnly = false, term = '';
+let data, diet = 'all', term = '';
 
 async function load() {
   try { data = await (await fetch('/api/menu')).json(); } catch { $('#list').textContent = 'Could not load the menu. Please refresh.'; return; }
   const r = data.restaurant;
   document.title = r.name + ' · Menu';
+  buildDiet(r.diet_filter);
   $('#rname').textContent = r.name; $('#tagline').textContent = r.tagline;
   const logo = $('#logo'); logo.replaceChildren();
   if (r.logo) { const i = el('img'); i.src = '/img/' + r.logo; i.alt = r.name + ' logo'; logo.append(i); }
@@ -15,6 +16,19 @@ async function load() {
   o.hidden = !data.offers.length;
   data.offers.forEach(x => o.append(el('div', 'offer', el('b', '', '✦ ' + x.title), el('span', '', x.details))));
   render();
+}
+
+function buildDiet(on) {
+  const old = document.querySelector('.vegtoggle'); if (!old) return;
+  if (!on) { diet = 'all'; old.remove(); return; }
+  const seg = el('div', 'diet');
+  [['all', 'All'], ['veg', 'Veg'], ['nonveg', 'Non-Veg']].forEach(([k, l]) => {
+    const b = el('button', 'dbtn' + (k === 'all' ? ' on' : ''), k === 'all' ? null : el('i', 'dot ' + (k === 'veg' ? 'v' : 'nv')), l);
+    b.type = 'button';
+    b.onclick = () => { diet = k; seg.querySelectorAll('.dbtn').forEach(x => x.classList.toggle('on', x === b)); render(); };
+    seg.append(b);
+  });
+  old.replaceWith(seg);
 }
 
 function dishCard(d) {
@@ -37,7 +51,7 @@ function render() {
   list.replaceChildren(); chips.replaceChildren();
   let shown = 0;
   data.categories.forEach(c => {
-    const ds = c.dishes.filter(d => (!vegOnly || d.veg) && (!t || (d.name + ' ' + d.description).toLowerCase().includes(t)));
+    const ds = c.dishes.filter(d => (diet === 'all' || (diet === 'veg') === d.veg) && (!t || (d.name + ' ' + d.description).toLowerCase().includes(t)));
     if (!ds.length) return; shown++;
     const sec = el('section', 'cat', el('h2', '', c.name)); sec.id = 'c' + c.id;
     ds.forEach(d => sec.append(dishCard(d))); list.append(sec);
@@ -48,5 +62,4 @@ function render() {
 }
 
 $('#q').addEventListener('input', e => { term = e.target.value; render(); });
-$('#veg').addEventListener('change', e => { vegOnly = e.target.checked; render(); });
 load();
