@@ -13,8 +13,11 @@ h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600}
 .offers{display:flex;gap:10px;overflow-x:auto;padding:14px 16px;scroll-snap-type:x mandatory}
 .offer{flex:0 0 min(82%,320px);scroll-snap-align:start;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#241c05,#120f04);display:flex;flex-direction:column;gap:2px}
 .offer b{color:var(--gold2);font-family:var(--serif)}.offer span{color:var(--mut);font-size:.88rem}
-.tools{display:flex;gap:10px;align-items:center;padding:6px 16px;max-width:760px;margin:0 auto}
-.tools input[type=search]{flex:1;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 16px;max-width:760px;margin:0 auto}
+.tools input[type=search]{flex:1 1 100%;min-width:0}
+.diet{display:flex;gap:8px;flex-wrap:wrap}
+.dbtn{display:flex;align-items:center;gap:7px;background:transparent;color:var(--txt);border:1px solid #3a3320;border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.dbtn.on{background:var(--gold);color:#120d00;border-color:var(--gold);font-weight:700}
 input,select,textarea{width:100%;background:#0f0f0f;color:var(--txt);border:1px solid #3a3320;border-radius:10px;padding:10px 12px;font:inherit}
 input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .vegtoggle,.switch{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:.9rem;color:var(--mut);cursor:pointer}
